@@ -39,19 +39,22 @@
 }
 
 .addButton {
-  display: none;
-}
-
-.addButtonIcon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  gap: var(--space-075);
   border: none;
   border-radius: var(--radius-full);
   width: 36px;
   height: 36px;
+  padding: 0;
   background-color: var(--color-brand);
+  box-shadow: var(--shadow-button);
   flex-shrink: 0;
+}
+
+.addButtonLabel {
+  display: none;
 }
 
 .avatar {
@@ -60,4 +63,26 @@
   border-radius: var(--radius-full);
   flex-shrink: 0;
   object-fit: cover;
+}
+
+@media (min-width: 768px) {
+  .header {
+    padding: var(--space-200) var(--space-300);
+    gap: var(--space-200);
+  }
+
+  .addButton {
+    width: auto;
+    height: auto;
+    padding: var(--space-100) var(--space-200);
+    border-radius: var(--radius-lg);
+  }
+
+  .addButtonLabel {
+    display: inline;
+    color: var(--color-brand-contrast);
+    font-size: var(--text-sm);
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+  }
 }

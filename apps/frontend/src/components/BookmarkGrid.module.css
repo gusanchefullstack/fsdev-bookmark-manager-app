@@ -4,6 +4,12 @@
   gap: var(--space-200);
 }
 
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .empty {
   text-align: center;
   color: var(--color-text-secondary);

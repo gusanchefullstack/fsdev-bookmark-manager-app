@@ -18,3 +18,17 @@
 .heading {
   font-size: var(--text-xl);
 }
+
+@media (min-width: 768px) {
+  .content {
+    padding: var(--space-300);
+  }
+
+  .contentHeader {
+    margin-bottom: var(--space-300);
+  }
+
+  .heading {
+    font-size: var(--text-2xl);
+  }
+}

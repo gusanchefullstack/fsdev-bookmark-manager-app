@@ -27,13 +27,9 @@ export function Header({ onMenuClick, onAddClick }: HeaderProps) {
         />
       </div>
 
-      <button
-        className={styles.addButtonIcon}
-        type="button"
-        onClick={onAddClick}
-        aria-label="Add bookmark"
-      >
+      <button className={styles.addButton} type="button" onClick={onAddClick} aria-label="Add Bookmark">
         <img src="/assets/images/icon-add.svg" alt="" width={16} height={16} />
+        <span className={styles.addButtonLabel}>Add Bookmark</span>
       </button>
 
       <img className={styles.avatar} src="/assets/images/image-avatar.webp" alt="Your profile" />
