@@ -64,7 +64,7 @@ Users can:
 
 ### Links
 
-- Solution URL: _(added after Frontend Mentor submission)_
+- Solution URL: [frontendmentor.io/solutions/full-stack-bookmark-manager-using-react-19-ts-vite-express-and-prisma-bBYH4fWQt8](https://www.frontendmentor.io/solutions/full-stack-bookmark-manager-using-react-19-ts-vite-express-and-prisma-bBYH4fWQt8)
 - Live Site URL: [fsdev-bookmark-manager-frontend.vercel.app](https://fsdev-bookmark-manager-frontend.vercel.app)
 
 ## Architecture
@@ -75,8 +75,6 @@ This was built as a full-stack app rather than a static frontend reading `data.j
 apps/
 ├── frontend/   React 19 + TypeScript + Vite, CSS Modules, React Router
 └── backend/    Express + TypeScript + Prisma (Postgres), JWT auth, Resend email
-packages/
-└── shared/     Shared TypeScript types (DTOs) used by both apps
 ```
 
 - **Auth**: signup/login issue a JWT in an httpOnly cookie; bcrypt hashes passwords; forgot/reset password generates a time-limited token and emails a reset link via [Resend](https://resend.com).
@@ -249,7 +247,7 @@ This project was built with [Claude Code](https://claude.com/claude-code) as a p
 - [x] Backend + frontend test suites
 - [x] Deploy to Vercel with Neon
 - [ ] Configure Resend for production password-reset emails
-- [ ] Submit to Frontend Mentor
+- [x] Submit to Frontend Mentor
 
 ## License
 
