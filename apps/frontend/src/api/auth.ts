@@ -4,7 +4,7 @@ import type {
   LoginInput,
   ResetPasswordInput,
   SignupInput,
-} from "@bookmark-manager/shared";
+} from "../types/shared";
 import { apiFetch } from "./client";
 
 export function signup(input: SignupInput) {

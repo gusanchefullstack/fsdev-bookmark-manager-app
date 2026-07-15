@@ -1,4 +1,4 @@
-import type { BookmarkDTO } from "@bookmark-manager/shared";
+import type { BookmarkDTO } from "../types/shared";
 import { BookmarkCard } from "./BookmarkCard";
 import styles from "./BookmarkGrid.module.css";
 

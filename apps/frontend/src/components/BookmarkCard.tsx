@@ -1,4 +1,4 @@
-import type { BookmarkDTO } from "@bookmark-manager/shared";
+import type { BookmarkDTO } from "../types/shared";
 import { useBookmarks } from "../context/BookmarksContext";
 import { formatShortDate, getHostname } from "../utils/format";
 import { ActionsMenu } from "./ActionsMenu";

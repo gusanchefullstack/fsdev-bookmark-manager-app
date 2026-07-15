@@ -1,4 +1,4 @@
-import type { BookmarkDTO } from "@bookmark-manager/shared";
+import type { BookmarkDTO } from "../types/shared";
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { useBookmarks } from "../context/BookmarksContext";

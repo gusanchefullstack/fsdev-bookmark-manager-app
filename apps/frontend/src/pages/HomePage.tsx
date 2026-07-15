@@ -1,4 +1,4 @@
-import type { BookmarkDTO } from "@bookmark-manager/shared";
+import type { BookmarkDTO } from "../types/shared";
 import { useEffect, useState } from "react";
 import { AddEditBookmarkModal } from "../components/AddEditBookmarkModal";
 import { BookmarkGrid } from "../components/BookmarkGrid";

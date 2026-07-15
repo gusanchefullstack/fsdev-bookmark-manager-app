@@ -1,4 +1,4 @@
-import type { UserDTO } from "@bookmark-manager/shared";
+import type { UserDTO } from "../types/shared";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import * as authApi from "../api/auth";

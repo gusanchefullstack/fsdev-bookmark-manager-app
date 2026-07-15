@@ -1,4 +1,4 @@
-import type { BookmarkDTO } from "@bookmark-manager/shared";
+import type { BookmarkDTO } from "../types/shared";
 import { useEffect, useRef, useState } from "react";
 import styles from "./ActionsMenu.module.css";
 

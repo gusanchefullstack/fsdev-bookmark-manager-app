@@ -1,4 +1,4 @@
-import type { BookmarkDTO, CreateBookmarkInput, SortOption, UpdateBookmarkInput } from "@bookmark-manager/shared";
+import type { BookmarkDTO, CreateBookmarkInput, SortOption, UpdateBookmarkInput } from "../types/shared";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import * as bookmarksApi from "../api/bookmarks";

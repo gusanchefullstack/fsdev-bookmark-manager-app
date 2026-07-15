@@ -1,4 +1,4 @@
-import type { SortOption } from "@bookmark-manager/shared";
+import type { SortOption } from "../types/shared";
 import { useBookmarks } from "../context/BookmarksContext";
 import styles from "./SortMenu.module.css";
 

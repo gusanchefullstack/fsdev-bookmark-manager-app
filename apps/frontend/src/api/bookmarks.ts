@@ -3,7 +3,7 @@ import type {
   CreateBookmarkInput,
   SortOption,
   UpdateBookmarkInput,
-} from "@bookmark-manager/shared";
+} from "../types/shared";
 import { apiFetch } from "./client";
 
 export interface ListBookmarksParams {

@@ -10,10 +10,15 @@ import { requireAuth } from "../middleware/auth.js";
 
 export const authRouter = Router();
 
+const IS_PRODUCTION = process.env.NODE_ENV === "production";
+
 const COOKIE_OPTIONS = {
   httpOnly: true,
-  secure: process.env.NODE_ENV === "production",
-  sameSite: "lax" as const,
+  secure: IS_PRODUCTION,
+  // Frontend and backend are deployed to different vercel.app subdomains,
+  // which are separate "sites" for cookie purposes (vercel.app is on the
+  // Public Suffix List) — cross-site fetch requires SameSite=None.
+  sameSite: (IS_PRODUCTION ? "none" : "lax") as "none" | "lax",
   maxAge: 7 * 24 * 60 * 60 * 1000,
 };
 
