@@ -64,8 +64,8 @@ Users can:
 
 ### Links
 
-- Solution URL: _(added after submission)_
-- Live Site URL: _(added after deployment)_
+- Solution URL: _(added after Frontend Mentor submission)_
+- Live Site URL: [fsdev-bookmark-manager-frontend.vercel.app](https://fsdev-bookmark-manager-frontend.vercel.app)
 
 ## Architecture
 
@@ -247,7 +247,8 @@ This project was built with [Claude Code](https://claude.com/claude-code) as a p
 - [x] Responsive layout (mobile/tablet/desktop) matching Figma
 - [x] Light/dark theme toggle
 - [x] Backend + frontend test suites
-- [ ] Deploy to Vercel with Neon + Resend
+- [x] Deploy to Vercel with Neon
+- [ ] Configure Resend for production password-reset emails
 - [ ] Submit to Frontend Mentor
 
 ## License
