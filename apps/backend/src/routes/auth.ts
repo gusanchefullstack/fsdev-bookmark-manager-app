@@ -1,8 +1,10 @@
+import crypto from "node:crypto";
 import bcrypt from "bcryptjs";
 import { Router } from "express";
 import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
 import { AUTH_COOKIE_NAME, signToken } from "../lib/jwt.js";
+import { sendPasswordResetEmail } from "../lib/email.js";
 import { seedBookmarksForUser } from "../lib/seed.js";
 import { requireAuth } from "../middleware/auth.js";
 
@@ -79,4 +81,55 @@ authRouter.get("/me", requireAuth, async (req, res) => {
     return res.status(404).json({ error: "User not found" });
   }
   res.json({ user: toUserDTO(user) });
+});
+
+const forgotPasswordSchema = z.object({ email: z.string().email() });
+
+authRouter.post("/forgot-password", async (req, res) => {
+  const parsed = forgotPasswordSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error.issues[0].message });
+  }
+
+  const user = await prisma.user.findUnique({ where: { email: parsed.data.email } });
+  // Always respond 200 regardless of whether the account exists, to avoid leaking which emails are registered.
+  if (user) {
+    const resetToken = crypto.randomBytes(32).toString("hex");
+    const resetTokenExpiry = new Date(Date.now() + 60 * 60 * 1000);
+    await prisma.user.update({
+      where: { id: user.id },
+      data: { resetToken, resetTokenExpiry },
+    });
+
+    const resetUrl = `${process.env.FRONTEND_URL ?? "http://localhost:5173"}/reset-password?token=${resetToken}`;
+    await sendPasswordResetEmail(user.email, resetUrl);
+  }
+
+  res.status(200).json({ message: "If that email is registered, a reset link has been sent." });
+});
+
+const resetPasswordSchema = z.object({
+  token: z.string().min(1),
+  password: z.string().min(8),
+});
+
+authRouter.post("/reset-password", async (req, res) => {
+  const parsed = resetPasswordSchema.safeParse(req.body);
+  if (!parsed.success) {
+    return res.status(400).json({ error: parsed.error.issues[0].message });
+  }
+  const { token, password } = parsed.data;
+
+  const user = await prisma.user.findFirst({ where: { resetToken: token } });
+  if (!user || !user.resetTokenExpiry || user.resetTokenExpiry < new Date()) {
+    return res.status(400).json({ error: "Reset link is invalid or has expired" });
+  }
+
+  const passwordHash = await bcrypt.hash(password, 10);
+  await prisma.user.update({
+    where: { id: user.id },
+    data: { passwordHash, resetToken: null, resetTokenExpiry: null },
+  });
+
+  res.status(200).json({ message: "Password updated successfully" });
 });
