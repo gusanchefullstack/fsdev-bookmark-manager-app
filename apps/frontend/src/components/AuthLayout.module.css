@@ -1,0 +1,107 @@
+.page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-200);
+  background-color: var(--color-bg);
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  background-color: var(--color-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xs);
+  padding: var(--space-300);
+}
+
+.logo {
+  height: 32px;
+  width: auto;
+  margin-bottom: var(--space-300);
+}
+
+.title {
+  font-size: var(--text-xl);
+  margin-bottom: var(--space-050);
+}
+
+.subtitle {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  margin: 0 0 var(--space-300);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-075);
+}
+
+.field label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.field input {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-125) var(--space-150);
+  font-size: var(--text-md);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+}
+
+.field input:focus-visible {
+  border-color: var(--color-brand);
+}
+
+.error {
+  font-size: var(--text-sm);
+  color: var(--color-danger);
+  margin: 0;
+}
+
+.submit {
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: var(--space-125) var(--space-150);
+  font-size: var(--text-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-contrast);
+  background-color: var(--color-brand);
+  box-shadow: var(--shadow-button);
+}
+
+.submit:hover {
+  background-color: var(--color-brand-hover);
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.footer {
+  margin-top: var(--space-300);
+  font-size: var(--text-sm);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.footer a {
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
