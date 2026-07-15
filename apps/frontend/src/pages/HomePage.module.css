@@ -1,0 +1,20 @@
+.page {
+  min-height: 100vh;
+  background-color: var(--color-bg);
+}
+
+.content {
+  padding: var(--space-200);
+}
+
+.contentHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-150);
+  margin-bottom: var(--space-200);
+}
+
+.heading {
+  font-size: var(--text-xl);
+}
