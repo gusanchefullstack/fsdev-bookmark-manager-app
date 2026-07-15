@@ -1,4 +1,5 @@
 import { useBookmarks } from "../context/BookmarksContext";
+import { ProfileMenu } from "./ProfileMenu";
 import styles from "./Header.module.css";
 
 interface HeaderProps {
@@ -32,7 +33,7 @@ export function Header({ onMenuClick, onAddClick }: HeaderProps) {
         <span className={styles.addButtonLabel}>Add Bookmark</span>
       </button>
 
-      <img className={styles.avatar} src="/assets/images/image-avatar.webp" alt="Your profile" />
+      <ProfileMenu />
     </header>
   );
 }

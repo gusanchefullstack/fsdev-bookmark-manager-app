@@ -1,0 +1,102 @@
+.wrapper {
+  position: relative;
+}
+
+.trigger {
+  background: none;
+  border: none;
+  padding: 0;
+  border-radius: var(--radius-full);
+}
+
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-full);
+  flex-shrink: 0;
+  object-fit: cover;
+  display: block;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + var(--space-100));
+  right: 0;
+  min-width: 240px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+  padding: var(--space-150);
+  z-index: 30;
+}
+
+.userRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-125);
+  padding-bottom: var(--space-150);
+  margin-bottom: var(--space-150);
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.userName {
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+}
+
+.userEmail {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.themeRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-075) 0;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.themeToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-025);
+  background-color: var(--color-bg);
+  border-radius: var(--radius-full);
+  padding: 2px;
+  border: none;
+}
+
+.themeOption {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  border: none;
+  background: none;
+}
+
+.themeOptionActive {
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+.logoutButton {
+  display: flex;
+  align-items: center;
+  gap: var(--space-100);
+  width: 100%;
+  background: none;
+  border: none;
+  padding: var(--space-075) 0 0;
+  margin-top: var(--space-075);
+  border-top: 1px solid var(--color-border-subtle);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  text-align: left;
+}
