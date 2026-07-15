@@ -1,0 +1,38 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                String     @id @default(uuid())
+  email             String     @unique
+  passwordHash      String
+  name              String
+  avatarUrl         String?
+  resetToken        String?
+  resetTokenExpiry  DateTime?
+  createdAt         DateTime   @default(now())
+  bookmarks         Bookmark[]
+}
+
+model Bookmark {
+  id           String    @id @default(uuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title        String
+  url          String
+  description  String
+  favicon      String
+  tags         String[]
+  pinned       Boolean   @default(false)
+  isArchived   Boolean   @default(false)
+  visitCount   Int       @default(0)
+  createdAt    DateTime  @default(now())
+  lastVisited  DateTime?
+
+  @@index([userId])
+}
