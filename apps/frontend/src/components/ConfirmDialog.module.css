@@ -1,0 +1,30 @@
+.actions {
+  display: flex;
+  gap: var(--space-150);
+  justify-content: flex-end;
+  margin-top: var(--space-200);
+}
+
+.cancelButton {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-125) var(--space-200);
+  font-size: var(--text-md);
+  font-weight: var(--font-weight-semibold);
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+}
+
+.confirmButton {
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: var(--space-125) var(--space-200);
+  font-size: var(--text-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-brand-contrast);
+  background-color: var(--color-brand);
+}
+
+.confirmButtonDanger {
+  background-color: var(--color-danger);
+}

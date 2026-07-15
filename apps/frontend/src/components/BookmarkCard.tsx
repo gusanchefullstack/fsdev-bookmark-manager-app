@@ -1,10 +1,18 @@
 import type { BookmarkDTO } from "@bookmark-manager/shared";
 import { useBookmarks } from "../context/BookmarksContext";
 import { formatShortDate, getHostname } from "../utils/format";
+import { ActionsMenu } from "./ActionsMenu";
 import styles from "./BookmarkCard.module.css";
 
-export function BookmarkCard({ bookmark }: { bookmark: BookmarkDTO }) {
-  const { visitBookmark } = useBookmarks();
+interface BookmarkCardProps {
+  bookmark: BookmarkDTO;
+  onEdit: (bookmark: BookmarkDTO) => void;
+  onRequestArchiveToggle: (bookmark: BookmarkDTO) => void;
+  onRequestDelete: (bookmark: BookmarkDTO) => void;
+}
+
+export function BookmarkCard({ bookmark, onEdit, onRequestArchiveToggle, onRequestDelete }: BookmarkCardProps) {
+  const { visitBookmark, togglePinned } = useBookmarks();
 
   return (
     <article className={styles.card}>
@@ -18,6 +26,13 @@ export function BookmarkCard({ bookmark }: { bookmark: BookmarkDTO }) {
           </h2>
           <p className={styles.hostname}>{getHostname(bookmark.url)}</p>
         </div>
+        <ActionsMenu
+          bookmark={bookmark}
+          onEdit={() => onEdit(bookmark)}
+          onTogglePin={() => togglePinned(bookmark)}
+          onToggleArchive={() => onRequestArchiveToggle(bookmark)}
+          onDelete={() => onRequestDelete(bookmark)}
+        />
       </div>
 
       <p className={styles.description}>{bookmark.description}</p>
