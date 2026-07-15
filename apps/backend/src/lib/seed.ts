@@ -1,10 +1,5 @@
-import fs from "node:fs";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 import { prisma } from "./prisma.js";
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const dataJsonPath = path.resolve(__dirname, "../../../../data.json");
+import seedData from "../data/seed-bookmarks.json" with { type: "json" };
 
 interface SeedBookmark {
   title: string;
@@ -19,9 +14,12 @@ interface SeedBookmark {
   lastVisited: string | null;
 }
 
+function normalizeFavicon(favicon: string): string {
+  return favicon.startsWith("./") ? favicon.slice(1) : favicon;
+}
+
 export async function seedBookmarksForUser(userId: string): Promise<void> {
-  const raw = fs.readFileSync(dataJsonPath, "utf-8");
-  const { bookmarks } = JSON.parse(raw) as { bookmarks: SeedBookmark[] };
+  const bookmarks = (seedData as { bookmarks: SeedBookmark[] }).bookmarks;
 
   await prisma.bookmark.createMany({
     data: bookmarks.map((b) => ({
@@ -29,7 +27,7 @@ export async function seedBookmarksForUser(userId: string): Promise<void> {
       title: b.title,
       url: b.url,
       description: b.description,
-      favicon: b.favicon,
+      favicon: normalizeFavicon(b.favicon),
       tags: b.tags,
       pinned: b.pinned,
       isArchived: b.isArchived,
