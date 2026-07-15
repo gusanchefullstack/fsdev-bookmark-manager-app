@@ -1,0 +1,108 @@
+/*
+  Design tokens extracted from the Figma "Design System" page
+  (Style Guide - Color / Style Guide - Typography) via the Figma
+  Desktop MCP `get_variable_defs` output. Breakpoints match the
+  Desktop (1440) / Tablet (768) / Mobile (375) frames in the
+  "Designs" page.
+*/
+
+:root {
+  /* ---- Color: light theme (default) ---- */
+  --color-bg: #e8f0ef;
+  --color-surface: #ffffff;
+  --color-surface-hover: #dde9e7;
+  --color-border: #c0cfcc;
+  --color-border-subtle: #dde9e7;
+  --color-text-primary: #051513;
+  --color-text-secondary: #4c5c59;
+  --color-text-muted: #899492;
+  --color-brand: #014745;
+  --color-brand-hover: #013c3b;
+  --color-brand-contrast: #ffffff;
+  --color-danger: #cb0a04;
+  --color-danger-hover: #fd4740;
+  --color-focus-ring: #014745;
+
+  /* ---- Typography ---- */
+  --font-heading: "Manrope", "Segoe UI", sans-serif;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 20px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  --line-height-default: 1.4;
+
+  /* ---- Spacing scale ---- */
+  --space-0: 0;
+  --space-025: 2px;
+  --space-050: 4px;
+  --space-075: 6px;
+  --space-100: 8px;
+  --space-125: 10px;
+  --space-150: 12px;
+  --space-200: 16px;
+  --space-300: 24px;
+  --space-400: 32px;
+  --space-1000: 80px;
+  --space-1600: 128px;
+
+  /* ---- Radius ---- */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-full: 9999px;
+
+  /* ---- Shadows / focus ring ---- */
+  --shadow-xs: 0 1px 2px rgba(10, 13, 18, 0.05);
+  --shadow-button: inset 0 0 0 1px rgba(34, 38, 39, 0.12);
+  --focus-ring:
+    0 0 0 2px var(--color-surface),
+    0 0 0 4px var(--color-focus-ring);
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #001414;
+  --color-surface: #002e2d;
+  --color-surface-hover: #004241;
+  --color-border: #004241;
+  --color-border-subtle: #002e2d;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #b1b9b9;
+  --color-text-muted: #00706e;
+  --color-brand: #00706e;
+  --color-brand-hover: #004241;
+  --color-brand-contrast: #ffffff;
+  --color-danger: #fd4740;
+  --color-danger-hover: #cb0a04;
+  --color-focus-ring: #b1b9b9;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-bg: #001414;
+    --color-surface: #002e2d;
+    --color-surface-hover: #004241;
+    --color-border: #004241;
+    --color-border-subtle: #002e2d;
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #b1b9b9;
+    --color-text-muted: #00706e;
+    --color-brand: #00706e;
+    --color-brand-hover: #004241;
+    --color-brand-contrast: #ffffff;
+    --color-danger: #fd4740;
+    --color-danger-hover: #cb0a04;
+    --color-focus-ring: #b1b9b9;
+    --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+}
