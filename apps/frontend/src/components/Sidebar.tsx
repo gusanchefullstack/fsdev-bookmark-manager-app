@@ -1,5 +1,6 @@
 import { NavLink, useLocation } from "react-router-dom";
 import { useBookmarks } from "../context/BookmarksContext";
+import { Logo } from "./Logo";
 import styles from "./Sidebar.module.css";
 
 interface SidebarProps {
@@ -11,17 +12,19 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
   const { allTags, selectedTags, toggleTag, clearTags } = useBookmarks();
   const location = useLocation();
 
-  if (!isOpen) {
-    return null;
-  }
-
   return (
     <>
-      <div className={styles.overlay} onClick={onClose} />
-      <nav className={styles.sidebar} aria-label="Bookmark navigation">
-        <button className={styles.closeButton} type="button" onClick={onClose} aria-label="Close menu">
-          <img src="/assets/images/icon-close.svg" alt="" width={20} height={20} />
-        </button>
+      {isOpen ? <div className={styles.overlay} onClick={onClose} /> : null}
+      <nav
+        className={`${styles.sidebar} ${isOpen ? styles.sidebarOpen : ""}`}
+        aria-label="Bookmark navigation"
+      >
+        <div className={styles.sidebarHeader}>
+          <Logo className={styles.logo} />
+          <button className={styles.closeButton} type="button" onClick={onClose} aria-label="Close menu">
+            <img src="/assets/images/icon-close.svg" alt="" width={20} height={20} />
+          </button>
+        </div>
 
         <div className={styles.nav}>
           <NavLink

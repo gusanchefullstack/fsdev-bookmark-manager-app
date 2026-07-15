@@ -32,3 +32,14 @@
     font-size: var(--text-2xl);
   }
 }
+
+@media (min-width: 1440px) {
+  .page {
+    display: flex;
+  }
+
+  .mainColumn {
+    flex: 1;
+    min-width: 0;
+  }
+}

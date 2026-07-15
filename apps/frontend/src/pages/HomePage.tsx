@@ -16,26 +16,29 @@ export function HomePage({ view }: { view: "active" | "archived" }) {
 
   return (
     <div className={styles.page}>
-      <Header onMenuClick={() => setIsSidebarOpen(true)} />
       <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
-      <main className={styles.content}>
-        <div className={styles.contentHeader}>
-          <h1 className={styles.heading}>{view === "archived" ? "Archived bookmarks" : "All bookmarks"}</h1>
-          <SortMenu />
-        </div>
+      <div className={styles.mainColumn}>
+        <Header onMenuClick={() => setIsSidebarOpen(true)} />
 
-        {isLoading ? (
-          <p>Loading bookmarks…</p>
-        ) : (
-          <BookmarkGrid
-            bookmarks={bookmarks}
-            emptyMessage={
-              view === "archived" ? "You haven't archived any bookmarks yet." : "No bookmarks match your filters."
-            }
-          />
-        )}
-      </main>
+        <main className={styles.content}>
+          <div className={styles.contentHeader}>
+            <h1 className={styles.heading}>{view === "archived" ? "Archived bookmarks" : "All bookmarks"}</h1>
+            <SortMenu />
+          </div>
+
+          {isLoading ? (
+            <p>Loading bookmarks…</p>
+          ) : (
+            <BookmarkGrid
+              bookmarks={bookmarks}
+              emptyMessage={
+                view === "archived" ? "You haven't archived any bookmarks yet." : "No bookmarks match your filters."
+              }
+            />
+          )}
+        </main>
+      </div>
     </div>
   );
 }
